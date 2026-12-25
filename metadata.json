@@ -1,0 +1,6 @@
+{
+  "name": "LunaCare HMS",
+  "description": "Offline Moonlight-themed Hospital Management System with patient care, appointments, beds, medical records, prescriptions, billing, laboratory, staff, and analytics stored in browser LocalStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

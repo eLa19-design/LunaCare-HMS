@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="moonlight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LunaCare HMS — Hospital Management System</title>
+    <meta
+      name="description"
+      content="Offline Moonlight-themed Hospital Management System with patient care, appointments, beds, medical records, prescriptions, billing, laboratory, staff, and analytics stored in browser LocalStorage."
+    />
+    <meta property="og:title" content="LunaCare HMS — Hospital Management System" />
+    <meta
+      property="og:description"
+      content="Offline Moonlight-themed Hospital Management System with patient care, appointments, beds, medical records, prescriptions, billing, laboratory, staff, and analytics."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Nunito:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <!-- Mobile Sidebar Backdrop -->
+      <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- Collapsible Navigation Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <button
+            type="button"
+            class="brand-link"
+            data-action="navigate"
+            data-route="dashboard"
+            title="Go to Dashboard"
+          >
+            <span class="brand-mark" id="sidebarLogoContainer">
+              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path
+                  d="M23.5 6.8A11.8 11.8 0 1 0 29.2 22.8A9.6 9.6 0 1 1 23.5 6.8Z"
+                  fill="currentColor"
+                  opacity="0.95"
+                />
+                <path
+                  d="M24.2 10.5V16.5M21.2 13.5H27.2"
+                  stroke="#B9A7E8"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-text" id="sidebarBrandName">LunaCare</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn sidebar-collapse-btn"
+            id="sidebarCollapseBtn"
+            data-action="toggle-sidebar"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+          ></button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav" aria-label="Hospital Modules"></nav>
+
+        <div class="sidebar-footer">
+          <button
+            type="button"
+            class="sidebar-quick-export"
+            data-action="quick-backup"
+            title="Export JSON backup"
+          >
+            <span class="nav-icon" id="backupIconSlot"></span>
+            <span class="nav-label">Backup Data</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="topbar" role="banner">
+          <div class="topbar-left">
+            <button
+              type="button"
+              class="icon-btn mobile-menu-btn"
+              id="mobileMenuBtn"
+              data-action="toggle-mobile-sidebar"
+              aria-label="Open menu"
+            ></button>
+            <div class="topbar-heading">
+              <span class="topbar-crumb" id="topbarCrumb">Hospital Administration</span>
+              <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-center">
+            <div class="global-search-wrap">
+              <span class="global-search-icon" id="globalSearchIcon"></span>
+              <input
+                type="search"
+                id="globalSearchInput"
+                class="global-search-input"
+                placeholder="Search patients, doctors, appointments, invoices..."
+                autocomplete="off"
+                aria-label="Global hospital search"
+              />
+              <div class="global-search-results" id="globalSearchResults" hidden></div>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button
+              type="button"
+              class="btn btn-primary topbar-cta"
+              id="topbarCtaBtn"
+              data-action="topbar-cta"
+            >
+              <span id="topbarCtaLabel">New Patient</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="main-content" id="viewRoot" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Modal / Detail Drawer Root -->
+    <div class="modal-root" id="modalRoot" hidden aria-hidden="true"></div>
+
+    <!-- Confirmation Dialog Root -->
+    <div class="modal-root confirm-root" id="confirmRoot" hidden aria-hidden="true"></div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Hidden Printable Document Surface -->
+    <section class="print-area" id="printArea" aria-hidden="true"></section>
+
+   <script src="./script.js"></script>
+  </body>
+</html>
